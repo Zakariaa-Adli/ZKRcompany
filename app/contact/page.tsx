@@ -12,7 +12,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="07 / Contact"
+        eyebrow="Contact"
         title="Let's talk about your project."
         description="Use the form or reach me directly. The more detail you share, the more useful my first reply will be."
       />

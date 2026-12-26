@@ -84,7 +84,7 @@ export function Navbar() {
 
           <Link
             href="/contact"
-            className="hidden min-h-11 items-center whitespace-nowrap rounded-sm bg-red px-4 text-[15px] font-semibold text-white transition-colors hover:bg-red-dark md:inline-flex lg:px-5"
+            className="hidden min-h-11 items-center whitespace-nowrap rounded-sm bg-signal px-4 text-[15px] font-semibold text-white transition-colors hover:bg-signal/90 md:inline-flex lg:px-5"
           >
             Start a project
           </Link>
@@ -115,20 +115,19 @@ export function Navbar() {
       >
         <nav aria-label="Mobile">
           <Container className="flex flex-col py-4">
-            {navLinks.map((link, i) => (
+            {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
-                className="flex min-h-14 items-baseline gap-4 border-b border-fg/10 py-3 text-3xl font-medium [font-stretch:112%]"
+                className="flex min-h-14 items-center border-b border-fg/10 py-3 text-3xl font-medium [font-stretch:112%]"
               >
-                <span className="t-meta w-6 text-fg/55">{String(i + 1).padStart(2, "0")}</span>
                 {link.label}
               </Link>
             ))}
             <Link
               href="/contact"
-              className="mt-5 inline-flex min-h-12 items-center justify-center rounded-sm bg-red px-5 font-semibold text-white"
+              className="mt-5 inline-flex min-h-12 items-center justify-center rounded-sm bg-signal px-5 font-semibold text-white"
             >
               Start a project
             </Link>

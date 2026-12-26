@@ -5,12 +5,11 @@ import { cn } from "@/lib/utils";
 type Variant = "primary" | "outline";
 
 const base =
-  "group inline-flex min-h-12 items-center justify-center gap-2 px-6 text-[15px] font-semibold transition-colors rounded-sm";
+  "group inline-flex min-h-12 items-center justify-center gap-2.5 px-6 text-[15px] font-semibold transition-colors rounded-sm";
 
 const variants: Record<Variant, string> = {
-  // ZKR red is the one action colour.
-  primary: "bg-red text-white hover:bg-red-dark",
-  outline: "border border-fg/70 text-fg hover:bg-fg hover:text-bg",
+  primary: "bg-signal text-white hover:bg-signal/90",
+  outline: "border border-fg/35 text-fg hover:border-fg hover:bg-fg hover:text-bg",
 };
 
 export function ButtonLink({

@@ -1,6 +1,8 @@
 # ZKR — Zakariaa Adli, Independent Developer
 
-Next.js 16 · React 19 · Tailwind 3. Static site, no animation library, self-hosted fonts via `next/font`.
+Next.js 16 · React 19 · Tailwind 3. Static site, React Bits motion toolkit, self-hosted fonts via `next/font`.
+
+See [AUDIT.md](./AUDIT.md) for the baseline audit, final art direction, and the exact React Bits components integrated.
 
 ```bash
 npm install
@@ -16,7 +18,7 @@ npm run lint && npx tsc --noEmit && npm run build
 | The two featured projects + case-study text | `lib/projects.ts` |
 | Screenshots | `public/projects/zkr-coffee/` and `public/projects/zkr-festival/` (see README in each) |
 | Founder photo (optional) | `public/founder/portrait.webp` |
-| Hero background | `public/hero/hero.webp` (the palette in `tailwind.config.ts` is taken from this photo) |
+| Hero photograph | `public/hero/hero.webp` + `hero-mobile.webp`, composed inside `components/sections/Hero.tsx` via `components/BackgroundLayers.tsx` (palette taken from this photo and the ZKR mark) |
 | Official portfolio link | `site.portfolioUrl` in `lib/content.ts` → https://zkrportfolio.vercel.app/ |
 | Colours / fonts | `tailwind.config.ts`, `app/globals.css`, `app/layout.tsx` |
 

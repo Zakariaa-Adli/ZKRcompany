@@ -17,7 +17,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="04 / About"
+        eyebrow="About"
         title={<>I&apos;m {founder.name}, the developer behind ZKR.</>}
         description="ZKR is the name I work under as an independent developer. I handle design, development and deployment myself."
       />

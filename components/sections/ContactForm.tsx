@@ -10,7 +10,7 @@ const budgets = ["Under $2,000", "$2,000 – $5,000", "$5,000 – $10,000", "$10
 const timelines = ["As soon as possible", "Within 1–2 months", "3+ months", "Flexible"];
 
 const field =
-  "mt-2 block min-h-12 w-full rounded-sm border border-fg/60 bg-bg px-3 py-2.5 text-base text-fg placeholder:text-fg/60";
+  "mt-2 block min-h-12 w-full rounded-sm border border-fg/25 bg-bg px-3 py-2.5 text-base text-fg placeholder:text-muted focus:border-accent";
 const labelCls = "block text-[15px] font-medium";
 
 export function ContactForm() {
@@ -162,7 +162,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex min-h-12 w-full items-center justify-center rounded-sm bg-red px-8 text-[15px] font-semibold text-white transition-colors hover:bg-red-dark disabled:opacity-60 sm:w-auto"
+          className="inline-flex min-h-12 w-full items-center justify-center rounded-sm bg-signal px-8 text-[15px] font-semibold text-white transition-colors hover:bg-signal/90 disabled:opacity-60 sm:w-auto"
         >
           {status === "sending" ? "Sending…" : "Send message"}
         </button>
@@ -174,7 +174,7 @@ export function ContactForm() {
         </div>
         <div role="alert" className="text-[15px]">
           {status === "failed" && (
-            <div className="mt-5 border-l-2 border-red pl-4">
+            <div className="mt-5 border-l-2 border-signal pl-4">
               <p>{message}</p>
               <p className="mt-2">
                 Please email me directly at{" "}

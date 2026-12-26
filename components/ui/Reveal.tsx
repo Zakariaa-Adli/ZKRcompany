@@ -1,54 +1,37 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { cn } from "@/lib/utils";
+import FadeContent from "@/components/react-bits/FadeContent/FadeContent";
 
 /**
- * One restrained entrance: content rises slightly, images wipe open.
- * - Plays once, never loops.
- * - Without JS (or with reduced motion) CSS leaves everything visible.
- * - Don't wrap the hero headline in this (it is the LCP element).
+ * Shared scroll reveal built on React Bits `FadeContent` (GSAP + ScrollTrigger).
+ * - Plays once, plain fade, no blur or transform on large surfaces.
+ * - Server output is visible; with reduced motion GSAP skips the tween entirely.
+ * - Don't wrap the hero headline in this (it has its own SplitText entrance).
  */
 export function Reveal({
   children,
   className,
-  variant = "rise",
   delay = 0,
 }: {
   children: React.ReactNode;
   className?: string;
+  /** Accepted for existing call sites; all reveals now share one calm fade. */
   variant?: "rise" | "image";
+  /** Stagger in seconds. */
   delay?: number;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      el.classList.add("is-in");
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("is-in");
-          io.disconnect();
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   return (
-    <div
-      ref={ref}
-      className={cn(variant === "image" ? "reveal-img" : "reveal", className)}
-      style={delay ? ({ "--d": `${delay}s` } as React.CSSProperties) : undefined}
+    <FadeContent
+      trigger="scroll"
+      once
+      effect="fade"
+      blur={false}
+      duration={0.65}
+      delay={delay}
+      threshold={0.12}
+      className={className}
     >
-      {variant === "image" ? <div className="reveal-img-inner">{children}</div> : children}
-    </div>
+      {children}
+    </FadeContent>
   );
 }

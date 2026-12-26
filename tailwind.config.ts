@@ -1,14 +1,11 @@
 import type { Config } from "tailwindcss";
 
 /**
- * ZKR design tokens.
+ * ZKR design tokens (see app/globals.css for the live values).
  *
- * Colours are CSS variables (see app/globals.css) so ONE set of class names works in dark mode,
- * light mode and inside forced-dark sections (`.surface-dark`). Palette comes from the hero photograph:
- * deep navy-black, icy white, electric blue — and red used sparingly, like the two red points in the image.
- *
- *   fg       text / lines          bg       page surface          surface  raised / alternate surface
- *   accent   electric blue (text)  danger   errors                red      the ONE action colour (fixed)
+ *   bg      page surface          surface  raised surface
+ *   fg      primary text          muted    secondary text
+ *   accent  cyan "current"        signal   the one action colour
  */
 const config: Config = {
   darkMode: "class",
@@ -19,14 +16,12 @@ const config: Config = {
         fg: "rgb(var(--fg) / <alpha-value>)",
         bg: "rgb(var(--bg) / <alpha-value>)",
         surface: "rgb(var(--surface) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
         accent: "rgb(var(--accent) / <alpha-value>)",
+        signal: "rgb(var(--signal) / <alpha-value>)",
         danger: "rgb(var(--danger) / <alpha-value>)",
-        red: { DEFAULT: "#c8372b", dark: "#a92b21" },
-        // Fixed (non-theme) values, used only where a surface must stay dark in both modes.
-        night: "#070e18",
       },
       fontFamily: {
-        // One family (Archivo, variable weight + width). "display" is the same family at a wider setting (see globals.css).
         display: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],

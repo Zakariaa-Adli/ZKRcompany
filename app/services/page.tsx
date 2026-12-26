@@ -14,7 +14,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="02 / Services"
+        eyebrow="Services"
         title="What I do."
         description="Four areas, handled by one person. You talk to me from the first call to deployment."
       />

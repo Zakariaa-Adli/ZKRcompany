@@ -213,7 +213,7 @@ export default async function CaseStudyPage({ params }: Params) {
   ];
 
   return (
-    <div className={cn(energetic ? "surface-dark bg-bg/[var(--island-a)] text-fg" : "text-fg")}>
+    <div className={cn(energetic ? "surface-dark bg-[#091522] text-fg" : "text-fg")}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       {/* ---- Header ---- */}

@@ -28,7 +28,7 @@ export function ImagePlaceholder({ className, hint, label = "Photo coming soon" 
 export function CoverFallback({ index, category, hint, className }: { index: string; category: string; hint?: string; className?: string }) {
   return (
     <div className={cn("relative overflow-hidden border border-fg/25 bg-surface/70 text-fg", className)}>
-      <span className="absolute left-5 top-0 h-1 w-14 bg-red sm:left-8" aria-hidden />
+      <span className="absolute left-5 top-0 h-1 w-14 bg-signal sm:left-8" aria-hidden />
       <span
         aria-hidden
         className="pointer-events-none absolute -bottom-[0.14em] -right-[0.03em] select-none font-semibold leading-none tracking-[-0.06em] opacity-[0.07] [font-stretch:125%]"

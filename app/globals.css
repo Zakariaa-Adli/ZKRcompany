@@ -3,40 +3,38 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   1. TOKENS — one variable set per theme. `.surface-dark` forces the dark set inside a section.
+   ZKR DESIGN TOKENS
+   Dark-first identity drawn from the ZKR mark and the electric-blue hero
+   photograph: deep ink, icy paper, cyan current, one signal-red action colour.
    ========================================================================== */
 :root {
-  /* light: icy paper, ink-navy text */
-  --bg: 234 242 248;
-  --surface: 219 231 241;
-  --fg: 8 17 30;
-  --accent: 18 95 150;
-  --danger: 169 43 33;
-  --veil: 234 242 248; /* colour laid over the fixed photograph */
-  --focus: 8 17 30;
-  --veil-a: 0.5;
-  /* opacity of forced-dark sections: near-opaque on the pale light-mode photo (else they turn muddy grey) */
-  --island-a: 0.96;
-  color-scheme: light;
-}
-.dark,
-.surface-dark {
-  /* dark: near-black navy, icy text, electric-blue accent */
-  --bg: 7 14 24;
-  --surface: 13 24 38;
-  --fg: 232 241 249;
-  --accent: 98 186 238;
-  --danger: 255 123 107;
-  --veil: 5 11 19;
-  --focus: 232 241 249;
-}
-.dark {
+  --bg: 7 17 28;             /* #07111C */
+  --surface: 14 28 43;       /* #0E1C2B */
+  --fg: 240 245 248;         /* #F0F5F8 */
+  --muted: 155 178 196;      /* #9BB2C4 */
+  --accent: 56 211 232;      /* #38D3E8 — the current */
+  --signal: 196 48 36;       /* #C43024 — the one action colour (5.3:1 with white) */
+  --danger: 255 128 114;
+  --line: 240 245 248;       /* base for hairlines, used with opacity */
+  --focus: 56 211 232;
   color-scheme: dark;
-  --island-a: 0.84; /* on the dark photo the section can stay translucent, so the image keeps participating */
+}
+
+:root:not(.dark) {
+  --bg: 240 244 247;         /* #F0F4F7 */
+  --surface: 224 233 240;    /* #E0E9F0 */
+  --fg: 10 24 38;            /* #0A1826 */
+  --muted: 72 96 114;        /* #486072 */
+  --accent: 0 132 158;       /* #00849E */
+  --signal: 190 48 36;       /* #BE3024 */
+  --danger: 169 43 33;
+  --line: 10 24 38;
+  --focus: 0 132 158;
+  color-scheme: light;
 }
 
 /* ==========================================================================
-   2. BASE
+   BASE
    ========================================================================== */
 html {
   scroll-behavior: smooth;
@@ -44,7 +42,7 @@ html {
   background: rgb(var(--bg));
 }
 body {
-  background: transparent; /* the fixed photograph sits behind everything */
+  background: rgb(var(--bg));
   color: rgb(var(--fg));
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-stretch: 100%;
@@ -52,7 +50,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 ::selection {
-  background: #c8372b;
+  background: rgb(var(--signal));
   color: #fff;
 }
 :focus-visible {
@@ -60,82 +58,51 @@ body {
   outline-offset: 3px;
 }
 
-/* Type scale. One family; the width axis does the display work. Weight stays light-ish: wide + heavy gets loud. */
 p, li, dd {
   text-wrap: pretty;
 }
 h1, h2, h3 {
-  font-weight: 540;
-  letter-spacing: -0.035em;
+  font-weight: 550;
+  letter-spacing: -0.038em;
   text-wrap: balance;
 }
-h1 { font-stretch: 112%; }
-h2 { font-stretch: 108%; }
-h3 { font-stretch: 104%; }
+/* Archivo's width axis is ZKR's display voice. Body stays at 100%. */
+h1 { font-stretch: 114%; }
+h2 { font-stretch: 110%; }
+h3 { font-stretch: 105%; }
 @media (min-width: 768px) {
-  h1 { font-stretch: 124%; letter-spacing: -0.045em; }
-  h2 { font-stretch: 116%; letter-spacing: -0.04em; }
+  h1 { font-stretch: 125%; letter-spacing: -0.048em; }
+  h2 { font-stretch: 118%; letter-spacing: -0.042em; }
   h3 { font-stretch: 108%; }
+}
+
+.t-micro {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  letter-spacing: 0.09em;
 }
 .t-meta {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.6875rem;
-  line-height: 1.4;
-  letter-spacing: 0.12em;
+  line-height: 1.45;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-/* ==========================================================================
-   3. FIXED BACKGROUND SYSTEM (layers, back to front)
-      photo → veil (theme colour, strength follows scroll) → scrim (reading side)
-   ========================================================================== */
-.site-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -10;
-  overflow: hidden;
-  background: rgb(var(--bg));
-  pointer-events: none;
+.site-nav {
+  background: rgb(var(--bg) / calc(0.72 + 0.28 * var(--nav-a, 0)));
+  transition: background-color 0.3s ease;
 }
-.site-bg img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 62% 42%;
-}
-/* Light theme: invert the photograph (white-on-black becomes ink-on-paper), keeping hues so the red points stay red. */
-:root:not(.dark) .site-bg img {
-  filter: invert(1) hue-rotate(180deg) saturate(1.45) contrast(1.05);
-}
-.site-bg__veil {
-  position: absolute;
-  inset: 0;
-  background: rgb(var(--veil) / var(--veil-a));
-  transition: background-color 0.4s ease;
-}
-.site-bg__scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgb(var(--veil) / 0.78) 0%, rgb(var(--veil) / 0.35) 45%, rgb(var(--veil) / 0.7) 100%);
-}
-@media (min-width: 768px) {
-  .site-bg__scrim {
-    background: linear-gradient(90deg, rgb(var(--veil) / 0.92) 0%, rgb(var(--veil) / 0.72) 42%, rgb(var(--veil) / 0) 82%);
+@supports (backdrop-filter: blur(8px)) {
+  .site-nav {
+    backdrop-filter: blur(10px);
   }
 }
 
-/* Navbar surface: translucent over the photo at the very top, solid once content scrolls underneath. */
-.site-nav {
-  background: rgb(var(--bg) / calc(0.5 + 0.5 * var(--nav-a, 0)));
-  transition: background-color 0.3s ease;
-}
-
 /* ==========================================================================
-   4. INTERACTION
+   INTERACTION
    ========================================================================== */
-/* Underline that draws out on hover (links with an affordance at rest). */
 .u-link {
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
@@ -149,7 +116,6 @@ h3 { font-stretch: 104%; }
   background-size: 0% 1px;
   background-position: 100% 100%;
 }
-/* Nav links: nothing at rest; underline draws in on hover/focus and stays on the current page. */
 .u-nav {
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
@@ -164,23 +130,26 @@ h3 { font-stretch: 104%; }
   background-size: 100% 1px;
 }
 
-/* One restrained entrance. Image reveal: the OUTER element is observed (never clipped) and the INNER wipes open. */
+/* The current: a single compositor-friendly hairline that draws once on load. */
+@keyframes current-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.current-line {
+  transform-origin: left center;
+}
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
+  .current-line {
+    animation: current-draw 0.9s cubic-bezier(0.22, 0.85, 0.25, 1) 0.15s both;
   }
-  .reveal.is-in {
-    opacity: 1;
-    transform: none;
-  }
-  .reveal-img-inner {
-    clip-path: inset(0 0 100% 0);
-    transition: clip-path 1s cubic-bezier(0.7, 0, 0.2, 1) var(--d, 0s);
-  }
-  .reveal-img.is-in .reveal-img-inner {
-    clip-path: inset(0 0 0 0);
+}
+@keyframes signal-in {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .signal-dot {
+    animation: signal-in 0.4s ease-out 0.9s both;
   }
 }
 
@@ -195,7 +164,7 @@ h3 { font-stretch: 104%; }
   }
 }
 
-/* Theme switch: a short cross-fade of colours, added only while toggling. */
+/* Theme switch: short cross-fade, added only while toggling. */
 @media (prefers-reduced-motion: no-preference) {
   .theme-fade,
   .theme-fade *,
@@ -206,11 +175,6 @@ h3 { font-stretch: 104%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .site-bg__veil,
-  .site-nav {
-    transition: none;
-  }
+  html { scroll-behavior: auto; }
+  .site-nav { transition: none; }
 }

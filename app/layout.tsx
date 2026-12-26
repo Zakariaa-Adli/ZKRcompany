@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { BackgroundLayers } from "@/components/BackgroundLayers";
 import { ScrollVeil } from "@/components/ScrollVeil";
 import { site } from "@/lib/content";
 
@@ -50,15 +49,14 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// Runs before first paint: applies the saved theme (or the system preference; default dark) and the initial veil strength.
-const themeScript = `(function(){try{var d=document.documentElement,t=localStorage.getItem("zkr-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}d.classList.toggle("dark",t==="dark");d.style.setProperty("--veil-a",innerWidth>=768?"0.28":"0.5")}catch(e){}})();`;
+// Runs before first paint: applies the saved theme (or the system preference; default dark).
+const themeScript = `(function(){try{var d=document.documentElement,t=localStorage.getItem("zkr-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}d.classList.toggle("dark",t==="dark")}catch(e){}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable} dark`} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <BackgroundLayers />
         <ScrollVeil />
         <a
           href="#main"

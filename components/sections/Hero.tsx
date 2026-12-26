@@ -1,64 +1,90 @@
+import { ArrowDownRight } from "lucide-react";
 import Link from "next/link";
-import { ArrowDown } from "lucide-react";
-import { Container } from "@/components/ui/Container";
+import SplitText from "@/components/react-bits/SplitText/SplitText";
+import Noise from "@/components/react-bits/Noise";
+import { HeroPhoto } from "@/components/BackgroundLayers";
 import { ButtonLink } from "@/components/ui/Button";
-import { founder, site } from "@/lib/content";
+import { Container } from "@/components/ui/Container";
+import { MagnetCTA } from "@/components/ui/MagnetCTA";
+import { site } from "@/lib/content";
 
 /**
- * Hero = the opening scene. There is no hero image here on purpose: the fixed site background IS the image
- * (components/BackgroundLayers), shown at its strongest at the top of the page and veiled as you scroll.
- * Type sits on the left over the scrim; the photograph's branching and its two red points stay free on the right.
- * The h1 renders immediately (it is the text LCP element).
+ * Opening scene. The electric-blue photograph is composed inside this section
+ * (not fixed behind the whole site), with a directional ink scrim that keeps the
+ * left-hand type legible while leaving the branching structure and its two red
+ * embers intact on the right. A single cyan hairline — "the current" — runs from
+ * the headline toward the photograph and ends in a signal-red node.
+ *
+ * The h1 renders as real text on the server; SplitText gives it one restrained
+ * word-by-word entrance after fonts settle, and respects reduced motion.
  */
 export function Hero() {
   return (
-    <section id="hero" className="relative flex min-h-[calc(100svh-4rem)] flex-col">
-      <Container className="flex flex-1 flex-col justify-center py-14 sm:py-20">
-        <p className="t-meta text-fg/70">{site.identity}</p>
+    <section id="hero" className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden">
+      <HeroPhoto className="pointer-events-none absolute inset-0 -z-30 [&_img]:absolute [&_img]:inset-0 [&_img]:h-full [&_img]:w-full [&_img]:object-cover [&_img]:object-[58%_48%] md:[&_img]:object-[62%_42%]" />
 
-        <h1 className="mt-7 max-w-[19ch] text-[clamp(2.15rem,4.7vw,4.6rem)] leading-[1] sm:max-w-[18ch]">
-          <span className="block text-accent">I&apos;m {site.founder}.</span>
-          I design and build digital products for ambitious businesses.
-        </h1>
+      {/* Directional scrim: calm reading field on the left, photograph breathes on the right. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(180deg,rgb(var(--bg)/0.76)_0%,rgb(var(--bg)/0.70)_48%,rgb(var(--bg)/0.96)_100%)] md:bg-[linear-gradient(95deg,rgb(var(--bg)/0.97)_0%,rgb(var(--bg)/0.88)_36%,rgb(var(--bg)/0.34)_70%,rgb(var(--bg)/0.10)_100%),linear-gradient(180deg,transparent_72%,rgb(var(--bg))_100%)]"
+      />
 
-        <p className="mt-8 max-w-[48ch] text-lg leading-relaxed text-fg/85 sm:text-xl">
-          ZKR is the name I work under as an independent developer. I&nbsp;handle design, development and deployment myself, so you
-          work directly with the person building your product.
-        </p>
+      {/* Static 35mm grain: one paint, no animation loop. */}
+      <Noise opacity={0.055} fps={0} blendMode="overlay" className="-z-10" />
 
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/contact" arrow className="sm:min-w-52">
-            Start a project
-          </ButtonLink>
-          <ButtonLink href="/work" variant="outline" className="sm:min-w-48">
-            View my work
-          </ButtonLink>
+      <Container className="flex flex-1 flex-col justify-end pb-14 pt-24 sm:pb-20 md:justify-center md:pt-16">
+        <div className="max-w-[22rem] md:max-w-[34rem]">
+          <p className="mb-7 flex items-center gap-3 text-[13px] text-fg/75">
+            <span className="signal-dot inline-block h-2 w-2 rounded-full bg-signal" aria-hidden />
+            <span>
+              {site.name} — {site.founder}, {site.role}
+            </span>
+          </p>
+
+          <SplitText
+            tag="h1"
+            text="A direct line from idea to live."
+            splitType="words"
+            trigger="load"
+            effect="rise"
+            delay={55}
+            duration={0.58}
+            from={{ y: 24, opacity: 0.45 }}
+            to={{ y: 0, opacity: 1 }}
+            textAlign="left"
+            className="font-display text-[clamp(2.85rem,7.2vw,6.75rem)] leading-[0.98] text-fg"
+          />
+
+          {/* The current: one hairline that ties the type to the photograph. */}
+          <div className="mt-9 flex items-center gap-4 md:mt-11" aria-hidden>
+            <span className="current-line h-px flex-1 bg-accent/70" />
+            <span className="signal-dot h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
+          </div>
+
+          <p className="mt-7 max-w-[47ch] text-[17px] leading-relaxed text-fg/85 sm:text-lg">
+            I design, build and deploy websites and digital products myself. You work directly with the person writing
+            the code — no hand-offs, no layers in between.
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <MagnetCTA>
+              <ButtonLink href="/contact" arrow className="min-w-48 bg-signal hover:bg-signal/90">
+                Start a project
+              </ButtonLink>
+            </MagnetCTA>
+            <Link href="/work" className="u-link group inline-flex min-h-12 items-center gap-2 text-[15px] font-medium">
+              See selected work
+              <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5 motion-reduce:transition-none" aria-hidden />
+            </Link>
+          </div>
         </div>
       </Container>
 
-      <div className="border-t border-fg/25 bg-bg/70">
-        <Container>
-          <dl className="grid gap-x-8 gap-y-3 py-5 text-[15px] sm:grid-cols-2 lg:grid-cols-[1fr_1.35fr_1.2fr_auto]">
-            {[
-              { k: "Role", v: site.role },
-              { k: "Location", v: `${founder.location} · remote worldwide`, sub: "33.57° N, 7.59° W" },
-              { k: "Availability", v: site.availability },
-            ].map(({ k, v, sub }) => (
-              <div key={k} className="flex items-baseline gap-4 sm:block">
-                <dt className="t-meta w-24 shrink-0 text-fg/65 sm:w-auto">{k}</dt>
-                <dd className="sm:mt-1">
-                  {v}
-                  {sub && <span className="t-meta mt-1 block text-fg/60">{sub}</span>}
-                </dd>
-              </div>
-            ))}
-            <div className="hidden lg:block">
-              <Link href="#work" className="u-link t-meta group inline-flex min-h-11 items-center gap-2 text-fg">
-                Selected work
-                <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5 motion-reduce:transition-none" aria-hidden />
-              </Link>
-            </div>
-          </dl>
+      <div className="border-t border-fg/15 bg-bg/80">
+        <Container className="flex flex-col gap-3 py-4 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between">
+          <span>{site.availability}</span>
+          <span className="t-micro">Casablanca, Morocco · Remote worldwide</span>
+          <span>Web · UI/UX · Brand · SEO</span>
         </Container>
       </div>
     </section>

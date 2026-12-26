@@ -1,10 +1,11 @@
 import { cn } from "@/lib/utils";
 
-/** Numbered section marker: "02 / Services". Micro mono label, number in the accent colour. */
-export function SectionLabel({ index, children, className }: { index: string; children: React.ReactNode; className?: string }) {
+/** Quiet section kicker with a short cyan current mark. Used only where it helps reading. */
+export function SectionLabel({ children, className }: { children: React.ReactNode; className?: string; index?: string }) {
   return (
-    <p className={cn("t-meta text-fg/65", className)}>
-      <span className="text-accent">{index}</span> / {children}
+    <p className={cn("flex items-center gap-3 text-[13px] text-muted", className)}>
+      <span className="inline-block h-px w-7 bg-accent" aria-hidden />
+      <span>{children}</span>
     </p>
   );
 }

@@ -15,7 +15,7 @@ export default function PricingPage() {
   return (
     <>
       <PageHero
-        eyebrow="05 / Pricing"
+        eyebrow="Pricing"
         title="Prices on the page."
         description="Three starting points. Every project is scoped and priced with you before work begins."
       />
