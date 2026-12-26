@@ -2,206 +2,251 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ==========================================================================
-   1. TOKENS — one variable set per theme. `.surface-dark` forces the dark set inside a section.
-   ========================================================================== */
 :root {
-  /* light: icy paper, ink-navy text */
-  --bg: 234 242 248;
-  --surface: 219 231 241;
-  --fg: 8 17 30;
-  --accent: 18 95 150;
-  --danger: 169 43 33;
-  --veil: 234 242 248; /* colour laid over the fixed photograph */
-  --focus: 8 17 30;
-  --veil-a: 0.5;
-  /* opacity of forced-dark sections: near-opaque on the pale light-mode photo (else they turn muddy grey) */
-  --island-a: 0.96;
-  color-scheme: light;
-}
-.dark,
-.surface-dark {
-  /* dark: near-black navy, icy text, electric-blue accent */
-  --bg: 7 14 24;
-  --surface: 13 24 38;
-  --fg: 232 241 249;
-  --accent: 98 186 238;
-  --danger: 255 123 107;
-  --veil: 5 11 19;
-  --focus: 232 241 249;
-}
-.dark {
-  color-scheme: dark;
-  --island-a: 0.84; /* on the dark photo the section can stay translucent, so the image keeps participating */
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+
+  /* Primitives — one warm charcoal ramp (hue held across the scale) */
+  --zkr-charcoal-950: #0b0a09;
+  --zkr-charcoal-900: #12100e;
+  --zkr-charcoal-800: #1b1815;
+  --zkr-charcoal-700: #332e28;
+  --zkr-charcoal-600: #706557;
+  --zkr-charcoal-300: #a2988b;
+  --zkr-charcoal-200: #c8bfb2;
+  --zkr-ivory-50: #f4efe6;
+  --zkr-ivory-0: #ffffff;
+
+  /* Semantic roles — the only tier components reference */
+  --color-surface: var(--zkr-charcoal-900);
+  --color-surface-raised: var(--zkr-charcoal-800);
+  --color-surface-sunken: var(--zkr-charcoal-950);
+  --color-fg: var(--zkr-ivory-50);
+  --color-fg-secondary: var(--zkr-charcoal-200);
+  --color-fg-muted: var(--zkr-charcoal-300);
+  --color-line: var(--zkr-charcoal-700);
+  --color-line-strong: var(--zkr-charcoal-600);
+  --color-action: var(--zkr-ivory-50);
+  --color-action-hover: var(--zkr-ivory-0);
+  --color-on-action: var(--zkr-charcoal-900);
+
+  /* Type and controls on photography */
+  --color-on-photo: #ffffff;
+  --color-on-photo-muted: rgb(255 255 255 / 0.9);
+  --color-on-photo-line: rgb(255 255 255 / 0.42);
+
+  /* Photo scrims — one warm-black hue, composed only by alpha */
+  --overlay-rgb: 10 9 8;
+
+  /* Motion */
+  --ease-out-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-enter: 480ms;
+  --enter-distance: 12px;
 }
 
-/* ==========================================================================
-   2. BASE
-   ========================================================================== */
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-  background: rgb(var(--bg));
-}
-body {
-  background: transparent; /* the fixed photograph sits behind everything */
-  color: rgb(var(--fg));
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  font-stretch: 100%;
-  font-feature-settings: "ss01";
-  -webkit-font-smoothing: antialiased;
-}
-::selection {
-  background: #c8372b;
-  color: #fff;
-}
-:focus-visible {
-  outline: 2px solid rgb(var(--focus));
-  outline-offset: 3px;
-}
-
-/* Type scale. One family; the width axis does the display work. Weight stays light-ish: wide + heavy gets loud. */
-p, li, dd {
-  text-wrap: pretty;
-}
-h1, h2, h3 {
-  font-weight: 540;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-h1 { font-stretch: 112%; }
-h2 { font-stretch: 108%; }
-h3 { font-stretch: 104%; }
-@media (min-width: 768px) {
-  h1 { font-stretch: 124%; letter-spacing: -0.045em; }
-  h2 { font-stretch: 116%; letter-spacing: -0.04em; }
-  h3 { font-stretch: 108%; }
-}
-.t-meta {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  line-height: 1.4;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-/* ==========================================================================
-   3. FIXED BACKGROUND SYSTEM (layers, back to front)
-      photo → veil (theme colour, strength follows scroll) → scrim (reading side)
-   ========================================================================== */
-.site-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -10;
-  overflow: hidden;
-  background: rgb(var(--bg));
-  pointer-events: none;
-}
-.site-bg img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 62% 42%;
-}
-/* Light theme: invert the photograph (white-on-black becomes ink-on-paper), keeping hues so the red points stay red. */
-:root:not(.dark) .site-bg img {
-  filter: invert(1) hue-rotate(180deg) saturate(1.45) contrast(1.05);
-}
-.site-bg__veil {
-  position: absolute;
-  inset: 0;
-  background: rgb(var(--veil) / var(--veil-a));
-  transition: background-color 0.4s ease;
-}
-.site-bg__scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgb(var(--veil) / 0.78) 0%, rgb(var(--veil) / 0.35) 45%, rgb(var(--veil) / 0.7) 100%);
-}
-@media (min-width: 768px) {
-  .site-bg__scrim {
-    background: linear-gradient(90deg, rgb(var(--veil) / 0.92) 0%, rgb(var(--veil) / 0.72) 42%, rgb(var(--veil) / 0) 82%);
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-action);
+    color: var(--color-on-action);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-fg);
+    outline-offset: 3px;
   }
 }
 
-/* Navbar surface: translucent over the photo at the very top, solid once content scrolls underneath. */
-.site-nav {
-  background: rgb(var(--bg) / calc(0.5 + 0.5 * var(--nav-a, 0)));
-  transition: background-color 0.3s ease;
+@layer components {
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    border-radius: 12px;
+    background-color: var(--color-action);
+    color: var(--color-on-action);
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transform: translateY(-200%);
+    transition: transform 150ms var(--ease-out-editorial);
+  }
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline-color: var(--color-on-photo);
+    outline-offset: 2px;
+  }
+
+  .u-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 1px;
+    transition: background-size 0.3s var(--ease-out-editorial), color 0.2s;
+    padding-bottom: 2px;
+  }
+  .u-link:hover,
+  .u-link:focus-visible {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+
+  /*
+   * Buttons — one geometry, two treatments.
+   * .btn-primary is the ivory action plate: the only filled control on the
+   * dark canvas. .btn-outline-photo sits on photography beside it.
+   */
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 20px;
+    padding: 0 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+  }
+  .btn-primary {
+    background-color: var(--color-action);
+    color: var(--color-on-action);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-action-hover);
+  }
+  .btn-outline-photo {
+    border: 1px solid var(--color-on-photo-line);
+    background-color: rgb(var(--overlay-rgb) / 0.28);
+    color: var(--color-on-photo);
+  }
+  .btn-outline-photo:hover {
+    background-color: rgb(255 255 255 / 0.14);
+  }
+  .btn-primary:focus-visible,
+  .btn-outline-photo:focus-visible {
+    outline-color: var(--color-on-photo);
+  }
+
+  /* Tag chips — quiet raised surfaces on the charcoal canvas */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-line);
+    border-radius: 9999px;
+    background-color: var(--color-surface-raised);
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-fg-secondary);
+    white-space: nowrap;
+  }
+
+  /*
+   * Photo scrims.
+   * Mobile hero: text stacks over the crop's bright centre, so the scrim lives in
+   * the lower text zone and leaves the top of the photograph untouched.
+   * sm+ hero: text sits left, so a left-to-right scrim protects the type and the
+   * right side of the light painting stays vivid; a short bottom lift grounds it.
+   */
+  .hero-scrim {
+    background-image: linear-gradient(
+      to top,
+      rgb(var(--overlay-rgb) / 0.94) 0%,
+      rgb(var(--overlay-rgb) / 0.9) 18%,
+      rgb(var(--overlay-rgb) / 0.82) 34%,
+      rgb(var(--overlay-rgb) / 0.66) 50%,
+      rgb(var(--overlay-rgb) / 0.48) 64%,
+      rgb(var(--overlay-rgb) / 0.3) 78%,
+      rgb(var(--overlay-rgb) / 0.1) 90%,
+      rgb(var(--overlay-rgb) / 0) 100%
+    );
+  }
+  @media (min-width: 640px) {
+    .hero-scrim {
+      background-image:
+        linear-gradient(
+          90deg,
+          rgb(var(--overlay-rgb) / 0.84) 0%,
+          rgb(var(--overlay-rgb) / 0.72) 26%,
+          rgb(var(--overlay-rgb) / 0.58) 46%,
+          rgb(var(--overlay-rgb) / 0.34) 62%,
+          rgb(var(--overlay-rgb) / 0.16) 72%,
+          rgb(var(--overlay-rgb) / 0) 82%
+        ),
+        linear-gradient(
+          to top,
+          rgb(var(--overlay-rgb) / 0.62) 0%,
+          rgb(var(--overlay-rgb) / 0.32) 22%,
+          rgb(var(--overlay-rgb) / 0.08) 44%,
+          rgb(var(--overlay-rgb) / 0) 60%
+        );
+    }
+  }
+
+  /* Closing CTA: text is centred, so the scrim is an ellipse behind it only. */
+  .cta-scrim {
+    background-image: radial-gradient(
+      120% 90% at 50% 50%,
+      rgb(var(--overlay-rgb) / 0.88) 0%,
+      rgb(var(--overlay-rgb) / 0.8) 34%,
+      rgb(var(--overlay-rgb) / 0.52) 62%,
+      rgb(var(--overlay-rgb) / 0.16) 86%,
+      rgb(var(--overlay-rgb) / 0.04) 100%
+    );
+  }
 }
 
-/* ==========================================================================
-   4. INTERACTION
-   ========================================================================== */
-/* Underline that draws out on hover (links with an affordance at rest). */
-.u-link {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 100% 1px;
-  transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s;
-  padding-bottom: 2px;
-}
-.u-link:hover,
-.u-link:focus-visible {
-  background-size: 0% 1px;
-  background-position: 100% 100%;
-}
-/* Nav links: nothing at rest; underline draws in on hover/focus and stays on the current page. */
-.u-nav {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 1px;
-  transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s;
-  padding-bottom: 3px;
-}
-.u-nav:hover,
-.u-nav:focus-visible,
-.u-nav[aria-current="page"] {
-  background-size: 100% 1px;
-}
-
-/* One restrained entrance. Image reveal: the OUTER element is observed (never clipped) and the INNER wipes open. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .reveal {
+@keyframes enter-rise {
+  from {
     opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
+    transform: translateY(var(--enter-distance));
   }
-  .reveal.is-in {
+  to {
     opacity: 1;
-    transform: none;
-  }
-  .reveal-img-inner {
-    clip-path: inset(0 0 100% 0);
-    transition: clip-path 1s cubic-bezier(0.7, 0, 0.2, 1) var(--d, 0s);
-  }
-  .reveal-img.is-in .reveal-img-inner {
-    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
   }
 }
 
-/* Image hover: slow, small, on the image only. */
 @media (prefers-reduced-motion: no-preference) {
-  .img-zoom img {
-    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  html {
+    scroll-behavior: smooth;
   }
-  .img-zoom:hover img,
-  .img-zoom:focus-within img {
-    transform: scale(1.025);
-  }
-}
-
-/* Theme switch: a short cross-fade of colours, added only while toggling. */
-@media (prefers-reduced-motion: no-preference) {
-  .theme-fade,
-  .theme-fade *,
-  .theme-fade *::before,
-  .theme-fade *::after {
-    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease, stroke 0.35s ease !important;
+  .enter-rise {
+    animation: enter-rise var(--duration-enter) var(--ease-out-editorial) both;
+    animation-delay: var(--enter-delay, 0ms);
   }
 }
 
@@ -209,8 +254,12 @@ h3 { font-stretch: 104%; }
   html {
     scroll-behavior: auto;
   }
-  .site-bg__veil,
-  .site-nav {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
