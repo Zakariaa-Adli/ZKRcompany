@@ -160,9 +160,7 @@ const Magnet = ({
     onActiveChange
   }), [padding, disabled, magnetStrength, maxOffset, exclusive, axis, tilt, scale, spring?.stiffness, spring?.damping, spring?.mass, onActiveChange]);
   const settingsRef = useRef(settings);
-  useEffect(() => {
-    settingsRef.current = settings;
-  }, [settings]);
+  useEffect(() => { settingsRef.current = settings; }, [settings]);
 
   useEffect(() => {
     const wrapper = wrapperRef.current;

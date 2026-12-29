@@ -3,7 +3,7 @@
  */
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -216,7 +216,7 @@ const FadeContent = ({
 }: FadeContentProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const callbacksRef = useRef({ onStart, onComplete, onDisappearanceComplete });
-  useIsomorphicLayoutEffect(() => {
+  useEffect(() => {
     callbacksRef.current = { onStart, onComplete, onDisappearanceComplete };
   }, [onStart, onComplete, onDisappearanceComplete]);
 

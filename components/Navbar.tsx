@@ -2,34 +2,59 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
-import { Logo } from "@/components/ui/Logo";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { navLinks } from "@/lib/content";
+import { ButtonLink } from "@/components/ui/Button";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { navLinks, site } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Close the menu when the route changes (state adjusted during render, not in an effect).
-  const [lastPath, setLastPath] = useState(pathname);
-  if (lastPath !== pathname) {
-    setLastPath(pathname);
-    setOpen(false);
-  }
+  // Solidify the bar only once content can scroll beneath it.
+  useEffect(() => {
+    const root = document.documentElement;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      root.style.setProperty("--nav-a", window.scrollY > 24 ? "1" : "0");
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
 
-  // Focus management: move focus into the menu on open; Escape closes and returns focus to the toggle; Tab stays inside.
+  // Highlight the section currently in view.
+  useEffect(() => {
+    const ids = navLinks.map((l) => l.href.slice(1));
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    if (!sections.length || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(visible.target.id);
+      },
+      { rootMargin: "-35% 0px -50% 0px", threshold: [0, 0.2, 0.5] }
+    );
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+
+  // Focus management for the mobile panel: initial focus, Escape, Tab trap.
   useEffect(() => {
     if (!open) return;
-    // The panel is still `visibility:hidden` on the first frame of its open transition, and hidden elements can't
-    // take focus, so wait a beat before moving focus into the menu.
-    const focusTimer = window.setTimeout(() => panelRef.current?.querySelector<HTMLElement>("a")?.focus(), 40);
-
+    const timer = window.setTimeout(() => panelRef.current?.querySelector<HTMLElement>("a")?.focus(), 40);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -37,9 +62,7 @@ export function Navbar() {
         return;
       }
       if (e.key !== "Tab") return;
-      const items = [buttonRef.current, ...Array.from(panelRef.current?.querySelectorAll<HTMLElement>("a") ?? [])].filter(
-        Boolean
-      ) as HTMLElement[];
+      const items = [buttonRef.current, ...Array.from(panelRef.current?.querySelectorAll<HTMLElement>("a") ?? [])].filter(Boolean) as HTMLElement[];
       const first = items[0];
       const last = items[items.length - 1];
       if (e.shiftKey && document.activeElement === first) {
@@ -52,28 +75,31 @@ export function Navbar() {
     };
     document.addEventListener("keydown", onKey);
     return () => {
-      window.clearTimeout(focusTimer);
+      window.clearTimeout(timer);
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-
   return (
-    <header className="site-nav sticky top-0 z-50 border-b border-fg/15">
-      <Container className="flex h-16 items-center justify-between">
-        <Link href="/" aria-label="ZKR — home" className="-ml-1 flex min-h-11 items-center px-1">
-          <Logo />
+    <header className="site-nav sticky top-0 z-50 border-b border-fg/10">
+      <Container className="flex h-16 items-center justify-between gap-4">
+        <Link href="#hero" aria-label="ZKR Company — home" className="-ml-1 flex min-h-11 items-center gap-3 px-1">
+          <span className="flex h-9 w-9 items-center justify-center rounded-sm border border-fg/25 bg-[#0e2a40]/60">
+            <Image src="/logo/zkr-symbol-pure-white.svg" alt="" width={24} height={24} priority />
+          </span>
+          <span className="hidden text-[15px] font-semibold tracking-tight [font-stretch:118%] sm:inline">
+            ZKR Company
+          </span>
         </Link>
 
-        <div className="flex items-center gap-1 md:gap-5 lg:gap-8">
-          <nav aria-label="Main" className="hidden items-center gap-5 md:flex lg:gap-8">
+        <div className="flex items-center gap-2 md:gap-5">
+          <nav aria-label="Main" className="hidden items-center gap-6 lg:flex xl:gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                aria-current={isActive(link.href) ? "page" : undefined}
-                className={cn("u-nav text-[15px]", isActive(link.href) ? "text-fg" : "text-fg/70 hover:text-fg")}
+                aria-current={active === link.href.slice(1) ? "location" : undefined}
+                className={cn("u-nav text-[14px]", active === link.href.slice(1) ? "text-fg" : "text-muted hover:text-fg")}
               >
                 {link.label}
               </Link>
@@ -82,12 +108,11 @@ export function Navbar() {
 
           <ThemeToggle />
 
-          <Link
-            href="/contact"
-            className="hidden min-h-11 items-center whitespace-nowrap rounded-sm bg-signal px-4 text-[15px] font-semibold text-white transition-colors hover:bg-signal/90 md:inline-flex lg:px-5"
-          >
-            Start a project
-          </Link>
+          <div className="hidden md:block">
+            <ButtonLink href="#contact" magnetic className="min-w-[9.5rem]">
+              Start a project
+            </ButtonLink>
+          </div>
 
           <button
             ref={buttonRef}
@@ -103,13 +128,12 @@ export function Navbar() {
         </div>
       </Container>
 
-      {/* Always mounted so it can animate; `inert` + `invisible` keep it out of the tab order and the a11y tree while closed. */}
       <div
         id="mobile-menu"
         ref={panelRef}
         inert={!open}
         className={cn(
-          "absolute inset-x-0 top-16 border-b border-fg/15 bg-bg/95 transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none md:hidden",
+          "absolute inset-x-0 top-16 border-b border-fg/15 bg-[rgb(var(--scrim)/0.95)] transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none md:hidden",
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
         )}
       >
@@ -119,18 +143,18 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                aria-current={isActive(link.href) ? "page" : undefined}
-                className="flex min-h-14 items-center border-b border-fg/10 py-3 text-3xl font-medium [font-stretch:112%]"
+                onClick={() => setOpen(false)}
+                className="flex min-h-14 items-center border-b border-fg/10 text-2xl font-medium [font-stretch:112%]"
               >
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/contact"
-              className="mt-5 inline-flex min-h-12 items-center justify-center rounded-sm bg-signal px-5 font-semibold text-white"
-            >
-              Start a project
-            </Link>
+            <div onClick={() => setOpen(false)}>
+              <ButtonLink href="#contact" className="mt-5 w-full">
+                Start a project
+              </ButtonLink>
+            </div>
+            <p className="t-mono mt-5 text-muted">{site.region}</p>
           </Container>
         </nav>
       </div>

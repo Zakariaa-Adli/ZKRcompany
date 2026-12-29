@@ -448,7 +448,7 @@ const SplitText = ({
       style={{
         textAlign,
         wordWrap: 'break-word',
-        color
+        color,
       }}
     >
       {text}

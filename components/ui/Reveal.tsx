@@ -1,32 +1,46 @@
 "use client";
 
 import FadeContent from "@/components/react-bits/FadeContent/FadeContent";
+import AnimatedContent from "@/components/react-bits/AnimatedContent/AnimatedContent";
 
-/**
- * Shared scroll reveal built on React Bits `FadeContent` (GSAP + ScrollTrigger).
- * - Plays once, plain fade, no blur or transform on large surfaces.
- * - Server output is visible; with reduced motion GSAP skips the tween entirely.
- * - Don't wrap the hero headline in this (it has its own SplitText entrance).
- */
+/** One calm, one-shot scroll reveal on React Bits `FadeContent` or `AnimatedContent`. */
 export function Reveal({
   children,
   className,
   delay = 0,
+  direction,
 }: {
   children: React.ReactNode;
   className?: string;
-  /** Accepted for existing call sites; all reveals now share one calm fade. */
-  variant?: "rise" | "image";
   /** Stagger in seconds. */
   delay?: number;
+  /** Optional directional slide (otherwise a plain fade). */
+  direction?: "vertical" | "horizontal";
+  reverse?: boolean;
 }) {
+  if (direction) {
+    return (
+      <AnimatedContent
+        trigger="scroll"
+        once
+        distance={24}
+        direction={direction}
+        duration={0.6}
+        delay={delay}
+        threshold={0.12}
+        className={className}
+      >
+        {children}
+      </AnimatedContent>
+    );
+  }
   return (
     <FadeContent
       trigger="scroll"
       once
       effect="fade"
       blur={false}
-      duration={0.65}
+      duration={0.6}
       delay={delay}
       threshold={0.12}
       className={className}

@@ -1,61 +1,100 @@
-# ZKR — Zakariaa Adli, Independent Developer
+# ZKR Company
 
-Next.js 16 · React 19 · Tailwind 3. Static site, React Bits motion toolkit, self-hosted fonts via `next/font`.
+Creative software development brand of Zakariaa Adli — websites, web applications,
+e-commerce platforms, SaaS products, business systems and interactive digital
+experiences, designed and built directly from Casablanca for clients worldwide.
 
-See [AUDIT.md](./AUDIT.md) for the baseline audit, final art direction, and the exact React Bits components integrated.
+![ZKR Company](public/logo/zkr-pure-white-on-dark.png)
+
+## What this site is
+
+A single-page, highly animated brand experience built around a living silk canvas.
+All five featured projects are real, public repositories under `Zakariaa-Adli` with
+live deployments; demos and concepts are labelled honestly. No invented clients,
+testimonials, metrics or employees.
+
+## Technologies
+
+- Next.js 16 (App Router, Turbopack), React 19, TypeScript
+- Tailwind CSS 3 with semantic CSS custom properties
+- Self-hosted Archivo (variable weight + width) and DM Mono via `next/font`
+- React Bits free components (vendored in `components/react-bits/`)
+- GSAP + `@gsap/react` for typography and scroll choreography
+- Resend for `/api/contact` delivery (optional; see `.env.example`)
+
+## Project structure
+
+```
+app/
+  layout.tsx          fonts, metadata, theme script, SilkCanvas
+  page.tsx            full brand experience composition
+  globals.css         design tokens, silk veil, interaction primitives
+  api/contact/route.ts  validated Resend delivery + rate limiting + honeypot
+  robots.ts, sitemap.ts
+components/
+  brand/SilkCanvas.tsx     ZKR-tuned React Bits Silk background
+  react-bits/              vendored free React Bits components + license notices
+  ui/                      Container, Button, Reveal, SectionHeading, ThemeToggle
+  work/ProjectCover.tsx    FocusLens / GlareHover / plain image fallbacks
+  sections/                Hero, About, WhatWeBuild, Capabilities,
+                           FeaturedWork, Process, WhyZKR, Contact
+lib/
+  content.ts          honest brand copy, services, capabilities, process
+  projects.ts         five verified projects with live and source URLs
+DESIGN.md             creative direction, tokens, motion, verified facts
+public/
+  logo/               official ZKR symbol assets
+  founder/            founder portrait
+  projects/           real project screenshots
+```
+
+## React Bits components used
+
+All from the official **free** registry (`TS-TW` variants); upstream license notices
+are retained in each vendored file.
+
+| Component | Purpose |
+| --- | --- |
+| `Silk` | Foundational draped-satin animated background (`speed 0.7`, `dpr 1`, reduced-motion aware) |
+| `SplitText` | Hero, Capabilities and Contact headline word entrances |
+| `AnimatedContent` | Staggered mount and directional scroll entrances |
+| `FadeContent` | Calm one-shot scroll fades |
+| `Magnet` | Subtle magnetic pull on primary CTA (fine pointer only) |
+| `GlareHover` | Light sweep on primary CTA and project covers |
+| `FocusLens` | Interactive magnifier to inspect the lead project's real screenshot |
+
+**Licensing note:** `Silk Waves` (`pro.reactbits.dev/docs/components/silk-waves`) is a
+React Bits **Pro** component and is not available under this project's license. The
+official free `Silk` component (`reactbits.dev/backgrounds/silk`) is used as the
+closest licensed alternative; no restricted Pro source was copied.
+
+## Animation architecture
+
+- **Living canvas:** `Silk` runs one WebGL2 field, pauses off-screen / hidden-tab /
+  reduced-motion, caps DPR at 1, and responds gently to pointer movement without
+  intercepting controls. A CSS satin fallback covers browsers without WebGL2.
+- **Entrances:** one orchestrated hero sequence (`SplitText` + `AnimatedContent`),
+  then one-shot scroll reveals (`FadeContent` / `AnimatedContent`) with no blur loops.
+- **Interaction:** `Magnet` + `GlareHover` on CTAs, `FocusLens` on the lead cover,
+  interactive What We Build index and keyboard-accessible Process tablist.
+- **Accessibility:** `prefers-reduced-motion` disables continuous and entrance motion;
+  all content is visible on first paint and without JavaScript.
+
+## Getting started
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run lint && npx tsc --noEmit && npm run build
 ```
 
-## Where things live
+## Quality checks
 
-| What | Where |
-|---|---|
-| Name, contact, services, pricing, FAQ | `lib/content.ts` (founder name = `site.founder`) |
-| The two featured projects + case-study text | `lib/projects.ts` |
-| Screenshots | `public/projects/zkr-coffee/` and `public/projects/zkr-festival/` (see README in each) |
-| Founder photo (optional) | `public/founder/portrait.webp` |
-| Hero photograph | `public/hero/hero.webp` + `hero-mobile.webp`, composed inside `components/sections/Hero.tsx` via `components/BackgroundLayers.tsx` (palette taken from this photo and the ZKR mark) |
-| Official portfolio link | `site.portfolioUrl` in `lib/content.ts` → https://zkrportfolio.vercel.app/ |
-| Colours / fonts | `tailwind.config.ts`, `app/globals.css`, `app/layout.tsx` |
-
-## Screenshots
-
-```
-public/projects/zkr-coffee/    cover.webp  desktop-01.webp  desktop-02.webp  mobile-01.webp  mobile-02.webp
-public/projects/zkr-festival/  cover.webp  desktop-01.webp  desktop-02.webp  mobile-01.webp  mobile-02.webp
+```bash
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-Missing files never break a page. Recommended sizes are in each folder's README.
-`npm run images:optimize` optionally converts PNG/JPG to WebP (originals untouched).
-
-## Contact form
-
-`/api/contact` sends through [Resend](https://resend.com) and only reports success if Resend accepts the email.
-Copy `.env.example` to `.env.local` and set `RESEND_API_KEY`. Without it the form says the message was **not** sent
-and offers direct email instead.
-
-## Content rule
-
-Nothing is invented: no metrics, clients, testimonials or results. Unknown facts are `TODO(zakariaa)` in
-`lib/content.ts` / `lib/projects.ts` and stay hidden on the live site until filled.
-
-## Deploying to Vercel
-
-Framework preset: Next.js. Build command: `npm run build`. Node 20.9+ (set in `engines`).
-
-Environment variables (Project → Settings → Environment Variables):
-
-| Variable | Required | Purpose |
-|---|---|---|
-| `RESEND_API_KEY` | Only if you want the form to deliver email | Resend API key. Without it the form says delivery is unavailable and shows the contact email instead. |
-| `CONTACT_TO` | No | Recipient. Defaults to the email in `lib/content.ts`. |
-| `CONTACT_FROM` | No | Sender. Defaults to `ZKR Contact <onboarding@resend.dev>`. Use a verified-domain address in production. |
-
-**Updating an existing repo:** replace the repository contents with this project. Do not copy it over the old files:
-leftover `app/blog`, `app/process`, `app/technologies`, `components/sections/BlogGrid.tsx`, `components/ui/GrowthLine.tsx`,
-`components/ui/MagneticButton.tsx` etc. import an animation package that is no longer a dependency, and will break the build.
-Also delete any local `.next/` folder.
+To enable contact email delivery, copy `.env.example` to `.env.local` and set
+`RESEND_API_KEY`. Without it the form explicitly reports that the message was **not**
+sent and offers a direct email / pre-filled mailto fallback.

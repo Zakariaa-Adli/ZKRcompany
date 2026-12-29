@@ -1,48 +1,41 @@
-import type { Metadata } from "next";
+import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/sections/Hero";
-import { Work } from "@/components/sections/Work";
-import { Services } from "@/components/sections/Services";
-import { HowIWork } from "@/components/sections/HowIWork";
 import { About } from "@/components/sections/About";
-import { Pricing } from "@/components/sections/Pricing";
-import { FAQ } from "@/components/sections/FAQ";
+import { WhatWeBuild } from "@/components/sections/WhatWeBuild";
+import { Capabilities } from "@/components/sections/Capabilities";
+import { FeaturedWork } from "@/components/sections/FeaturedWork";
+import { Process } from "@/components/sections/Process";
+import { WhyZKR } from "@/components/sections/WhyZKR";
 import { Contact } from "@/components/sections/Contact";
+import { Footer } from "@/components/Footer";
 import { site } from "@/lib/content";
-
-const description =
-  "I'm Zakariaa Adli, an independent developer. I design and build websites and digital products under the ZKR name, working directly with each client.";
-
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", url: "/", title: site.identity, description, siteName: "ZKR" },
-};
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.founder,
-  jobTitle: site.role,
+  "@type": "Organization",
+  name: site.name,
   url: site.url,
   email: site.email,
-  worksFor: { "@type": "Organization", name: "ZKR", url: site.url },
-  sameAs: [site.portfolioUrl],
-  description,
+  founder: { "@type": "Person", name: site.founder },
   address: { "@type": "PostalAddress", addressLocality: "Casablanca", addressCountry: "MA" },
 };
 
-// Proof first: Hero → Work → Services → How I work → About → Pricing → FAQ → Contact
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Hero />
-      <Work />
-      <Services />
-      <HowIWork />
-      <About />
-      <Pricing />
-      <FAQ />
-      <Contact />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <Navbar />
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
+        <Hero />
+        <About />
+        <WhatWeBuild />
+        <Capabilities />
+        <FeaturedWork />
+        <Process />
+        <WhyZKR />
+        <Contact />
+      </main>
+      <Footer />
     </>
   );
 }

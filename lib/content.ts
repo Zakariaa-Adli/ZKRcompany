@@ -1,161 +1,156 @@
-/**
- * Central site content. Everything here is either already in the original
- * repository or stated by Zakariaa Adli. Nothing is invented — unknown facts
- * are left empty and marked TODO(zakariaa).
- */
+/** Honest, verified ZKR Company content. Nothing invented. */
 
 export const site = {
-  name: "ZKR",
-  url: "https://zkrcompany.com",
-  /** Single source of truth for the founder's name. Change it here and it updates everywhere. */
+  name: "ZKR Company",
+  shortName: "ZKR",
   founder: "Zakariaa Adli",
-  role: "Independent Developer",
-  get identity() {
-    return `ZKR — ${this.founder}, ${this.role}`;
-  },
-  region: "Morocco · Remote worldwide",
+  role: "Creative Software Development",
+  region: "Casablanca, Morocco · Remote worldwide",
   availability: "Available for selected projects",
   email: "zr7791474@gmail.com",
   whatsapp: "https://wa.me/212657516301",
   twitter: "https://x.com/Zkr_ad",
-  twitterHandle: "@Zkr_ad",
-  /** Official personal portfolio. Use exactly this URL. */
   portfolioUrl: "https://zkrportfolio.vercel.app/",
-  /** TODO(zakariaa): paste a real booking link (Cal.com, Calendly…). The "Book a call" button only appears when this is set. */
+  url: "https://zkrcompany.com",
+  /** Optional booking link; hidden until a real URL is provided. */
   bookingUrl: "",
 };
 
 export const navLinks = [
-  { label: "Work", href: "/work" },
-  { label: "Services", href: "/services" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "About", href: "#about" },
+  { label: "What we build", href: "#what-we-build" },
+  { label: "Capabilities", href: "#capabilities" },
+  { label: "Work", href: "#work" },
+  { label: "Process", href: "#process" },
 ];
 
-export const founder = {
-  name: site.founder,
-  role: site.role,
-  location: "Casablanca, Morocco",
-  /** TODO(zakariaa): first-person bio paragraphs (one string per paragraph). Only true facts. Empty = hidden. */
-  bio: [] as string[],
-  /** TODO(zakariaa): optional facts, e.g. { label: "Based in", value: "…" }. Never guess. */
-  facts: [] as { label: string; value: string }[],
-};
-
-export const services = [
+export const buildCategories = [
   {
-    id: "web",
-    title: "Web development",
-    description: "Websites and web apps built with Next.js and React, from marketing sites to products with a backend.",
-    points: ["Next.js & React builds", "Headless CMS integration", "API & database architecture"],
+    title: "Websites & brand experiences",
+    summary: "Marketing sites and brand platforms with editorial typography, responsive layouts and fast first paint.",
+    detail: "From a single high-impact landing page to a multi-page site with CMS or structured content.",
   },
   {
-    id: "design",
-    title: "UI / UX design",
-    description: "Interface design that makes the next step obvious: layout, hierarchy and the details in between.",
-    points: ["Product & marketing design", "Design systems", "Prototyping"],
+    title: "Web applications",
+    summary: "Dashboards, portals and workflow tools shaped around the tasks people actually perform.",
+    detail: "Authentication, role-aware views, data handling and interfaces designed to stay clear as they grow.",
   },
   {
-    id: "brand",
-    title: "Branding",
-    description: "A visual identity that stays consistent across a website, a presentation and print.",
-    points: ["Logo & visual identity", "Brand guidelines", "Art direction"],
+    title: "E-commerce platforms",
+    summary: "Catalogues, product pages, carts and checkout flows built for clarity and speed.",
+    detail: "Production storefronts and interactive demos, with payment flows clearly labelled when unpaid.",
   },
   {
-    id: "seo",
-    title: "SEO & digital marketing",
-    description: "Technical and on-page SEO so the site can be found, plus analytics so you can see what works.",
-    points: ["Technical & on-page SEO", "Analytics & reporting"],
+    title: "SaaS products",
+    summary: "Multi-user product interfaces, account areas and subscription-ready foundations.",
+    detail: "Designed as real products: consistent navigation, predictable states and maintainable component systems.",
+  },
+  {
+    title: "Business management systems",
+    summary: "Internal tools for listings, reservations, inventory, booking and day-to-day operations.",
+    detail: "Practical software that replaces spreadsheets and scattered messages with one coherent workflow.",
+  },
+  {
+    title: "Interactive digital experiences",
+    summary: "Animated storytelling, custom shaders and interfaces that respond to the person using them.",
+    detail: "Motion with a job: WebGL backgrounds, scroll choreography and tactile micro-interactions.",
   },
 ];
 
-export const whyUs = [
+export const capabilityStreams = [
   {
-    title: "You work directly with me",
-    description: "There are no account managers. The person who scopes your project is the person who builds it.",
+    title: "Frontend development",
+    items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "WebGL / GLSL", "Responsive systems"],
   },
   {
-    title: "Fixed scope, fixed price",
-    description: "You know the cost and the timeline before I write a line of code.",
+    title: "Backend & data",
+    items: ["Node.js", "REST APIs", "Prisma", "PostgreSQL", "MongoDB", "Auth.js / NextAuth", "Server Actions"],
   },
   {
-    title: "Performance-first",
-    description: "I check speed, SEO and accessibility before a site ships.",
+    title: "UI / UX implementation",
+    items: ["Interface design", "Design systems", "Interaction & motion", "Accessibility (WCAG)", "Prototyping"],
   },
   {
-    title: "A direct line after launch",
-    description: "Questions after launch come straight to me. There is no ticket queue.",
+    title: "Deployment & performance",
+    items: ["Vercel", "CI builds", "Image & font optimization", "Core Web Vitals", "Technical SEO", "Resend email"],
+  },
+  {
+    title: "AI-assisted development",
+    items: ["AI-assisted coding", "Rapid prototyping", "Code review & refactoring", "Documentation"],
   },
 ];
 
-export const process = [
-  { step: "Discover", description: "Your goals, your users and what success looks like." },
-  { step: "Design", description: "Wireframes to high-fidelity design, reviewed with you along the way." },
-  { step: "Build", description: "Clean code, with staging access so you can watch it come together." },
-  { step: "Launch", description: "Deployed and handed off with documentation." },
-  { step: "Grow", description: "Ongoing iteration and support as your needs change." },
+export const processSteps = [
+  {
+    name: "Discovery",
+    description: "We talk about the product, the people who will use it, and what a successful outcome looks like.",
+  },
+  {
+    name: "Strategy",
+    description: "Scope, priorities and technical choices are agreed before a single screen is designed.",
+  },
+  {
+    name: "Design",
+    description: "Layout, typography, interaction and responsive behaviour are explored and reviewed together.",
+  },
+  {
+    name: "Development",
+    description: "Clean, typed components and real functionality, built with staging access as it comes together.",
+  },
+  {
+    name: "Testing",
+    description: "Responsive checks, keyboard and accessibility review, performance and production build verification.",
+  },
+  {
+    name: "Delivery",
+    description: "Deployed, documented, and handed over with a direct line for questions that come after launch.",
+  },
 ];
 
-export const pricing = [
+export const differentiators = [
   {
-    name: "Starter",
-    price: "$1,900",
-    note: "one-time",
-    description: "A polished launch site for new businesses.",
-    features: ["Up to 5 pages", "Responsive design", "Basic SEO setup", "Contact form", "2 weeks turnaround"],
+    title: "You work directly with the builder",
+    text: "No account managers, no hand-offs. The person who scopes the work writes the code and answers your questions.",
   },
   {
-    name: "Growth",
-    price: "$4,500",
-    note: "one-time",
-    description: "For businesses ready to invest in conversion.",
-    features: [
-      "Up to 12 pages",
-      "Custom UI/UX design",
-      "CMS integration",
-      "Technical SEO audit",
-      "Analytics & tracking",
-      "4 weeks turnaround",
-    ],
+    title: "Craft in the details",
+    text: "Typography, spacing, states and motion are treated as part of the product — not decoration added at the end.",
   },
   {
-    name: "Scale",
-    price: "Custom",
-    note: "quoted per project",
-    description: "Web apps, product builds and ongoing work.",
-    features: [
-      "Web app / product build",
-      "Design system",
-      "API & database architecture",
-      "Ongoing support & iteration",
-      "Direct access to me",
-    ],
+    title: "Modern, proven technologies",
+    text: "Next.js, React, TypeScript and real databases — chosen to fit the problem, not to chase trends.",
+  },
+  {
+    title: "Performance by default",
+    text: "Self-hosted fonts, optimized images, restrained animation and measured loading behaviour.",
+  },
+  {
+    title: "Maintainable code",
+    text: "Clear structure, reusable components and documentation so the product can keep evolving.",
+  },
+  {
+    title: "Honest communication",
+    text: "Clear scope, realistic timelines, and straight answers about what is and isn't included.",
   },
 ];
 
 export const faqs = [
   {
-    question: "How long does a typical project take?",
-    answer:
-      "Marketing sites usually take 2–4 weeks. Larger builds vary with scope. I agree on a timeline with you before kickoff.",
-  },
-  {
     question: "Do you work with clients outside Morocco?",
-    answer: "Yes. I work remotely with clients across time zones, with calls and async updates.",
+    answer: "Yes. I work remotely across time zones with calls and async updates.",
   },
   {
-    question: "What do you need from me to get started?",
-    answer: "A short discovery call, your goals, and any brand assets you already have.",
-  },
-  {
-    question: "Can you work with my existing codebase?",
+    question: "What kinds of products do you build?",
     answer:
-      "Often, yes. I review your stack first and tell you honestly whether extending it or rebuilding makes more sense.",
+      "Websites, web applications, e-commerce storefronts, SaaS interfaces and internal business systems — from design through deployment.",
+  },
+  {
+    question: "Can you work with an existing codebase?",
+    answer:
+      "Often, yes. I review the stack first and tell you honestly whether extending it or rebuilding makes more sense.",
   },
   {
     question: "What happens after launch?",
-    answer:
-      "You get documentation, a walkthrough, and a direct line to me. Ongoing support is available if you want it.",
+    answer: "You get documentation, a walkthrough, and a direct line to me. Ongoing iteration can be arranged if you want it.",
   },
 ];

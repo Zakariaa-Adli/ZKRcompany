@@ -1,9 +1,33 @@
+# Dependencies
 node_modules
+
+# Next.js build output and caches
 .next
 out
+build
 .vercel
+*.tsbuildinfo
+
+# Environment files
 .env
 .env*.local
+
+# Logs
 *.log
-*.tsbuildinfo
+
+# Local tooling
 .kilo
+.vscode/
+.idea/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+
+# Temporary verification, browser-profile and test artifacts.
+# Final README captures in /screenshots are intentionally tracked.
+.playwright/
+playwright-report/
+test-results/
+coverage/
+*.tmp
